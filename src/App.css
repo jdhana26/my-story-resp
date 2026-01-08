@@ -1,0 +1,135 @@
+:root {
+  --primary-color: #FF9F43;
+  /* Light Orange */
+  --primary-dark: #E67E22;
+  --secondary-color: #FFF3E0;
+  /* Very light orange background */
+  --text-color: #2D3436;
+  --text-light: #636e72;
+  --card-bg: #FFFFFF;
+  --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  --font-main: 'Poppins', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-main);
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+  line-height: 1.7;
+}
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.app-header {
+  width: 100%;
+  background: linear-gradient(135deg, var(--primary-color), var(--primary-dark));
+  color: white;
+  padding: 2rem 1rem;
+  text-align: center;
+  box-shadow: var(--shadow);
+  margin-bottom: 3rem;
+  /* Removed clip-path to ensure full regular width appearance */
+}
+
+.app-header h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.story-container {
+  flex: 1;
+  width: 100%;
+  /* Removed max-width on container to let it span full screen for centering */
+  padding: 0 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* This centers the children strictly */
+  gap: 3rem;
+  margin-bottom: 4rem;
+}
+
+.story-section {
+  background-color: var(--card-bg);
+  padding: 3rem;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  width: 60%;
+  /* Occupies 60% of the screen width */
+  max-width: 800px;
+  /* But never wider than 800px */
+  min-width: 300px;
+  /* And never tiny */
+  position: relative;
+  overflow: hidden;
+  border-top: 6px solid var(--primary-color);
+}
+
+.story-section:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 24px rgba(255, 159, 67, 0.25);
+}
+
+.story-section h2 {
+  color: var(--primary-dark);
+  margin-bottom: 1.5rem;
+  font-size: 2rem;
+  position: relative;
+  display: inline-block;
+}
+
+.story-section h2::after {
+  content: '';
+  display: block;
+  width: 50%;
+  height: 4px;
+  background-color: var(--primary-color);
+  margin-top: 0.5rem;
+  border-radius: 2px;
+}
+
+.story-section p {
+  margin-bottom: 1rem;
+  font-size: 1.1rem;
+  color: var(--text-light);
+}
+
+.story-section p:last-child {
+  margin-bottom: 0;
+}
+
+.app-footer {
+  background-color: #2d3436;
+  color: #dfe6e9;
+  text-align: center;
+  padding: 2rem;
+  width: 100%;
+  margin-top: auto;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .app-header h1 {
+    font-size: 2rem;
+  }
+
+  .story-section {
+    width: 90%;
+    /* Wider on mobile devices */
+    padding: 2rem;
+  }
+}
