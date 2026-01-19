@@ -10,9 +10,7 @@ const FutureGoals = () => {
             <p>My goal is to learn continuously, improve my skills,</p>
             <p>and build projects that make life easier.</p>
             <p>I believe success is not an elevator.</p>
-            <p>It is a process, and I am enjoying every step of that process.</p>
-            <p>This is not the end of my story.</p>
-            <p>This is just the beginning.</p>
+             
         </div>
     );
 };
